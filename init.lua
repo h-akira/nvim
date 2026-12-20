@@ -43,6 +43,7 @@ require("config.lazy")
 
 -- カラースキーム設定（プラグイン読み込み後）
 vim.api.nvim_create_autocmd('VimEnter', {
+  nested = true,  -- ColorScheme イベントを発火させる（プラグインの色設定を反映）
   callback = function()
     -- vim.cmd('colorscheme elflord')
     -- vim.cmd('colorscheme atom-dark-256')

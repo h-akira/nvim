@@ -1,6 +1,24 @@
 return {
   -- UI Enhancement
-  "Yggdroot/indentLine",
+  -- インデントライン（conceal を使わないので ``` などが隠れない）
+  {
+    "lukas-reineke/indent-blankline.nvim",
+    main = "ibl",
+    config = function()
+      local hooks = require("ibl.hooks")
+      -- 線の色を控えめなグレーに（カラースキーム変更時にも再適用される）
+      hooks.register(hooks.type.HIGHLIGHT_SETUP, function()
+        vim.api.nvim_set_hl(0, "IblIndent", { fg = "#5f5f5f", ctermfg = 59 })
+      end)
+      require("ibl").setup({
+        indent = { char = "¦", highlight = "IblIndent" },
+        scope = { enabled = false },
+      })
+      -- 一番左（インデント1段目）の線は表示しない
+      hooks.register(hooks.type.WHITESPACE, hooks.builtin.hide_first_space_indent_level)
+      hooks.register(hooks.type.WHITESPACE, hooks.builtin.hide_first_tab_indent_level)
+    end,
+  },
   "vim-airline/vim-airline",
 
   -- カラースキーム
